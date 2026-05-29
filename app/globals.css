@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://fonts.gstatic.com/s/dmserifdisplay/v18/-nFnOHM81r4j6k0gjAW3mujVU2B2K_d709jy.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 600;
+  src: url('https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAop1hTmf3ZGMZpg.woff2') format('woff2');
+}
+
+:root {
+  /* GovTrack Uganda Color Scheme */
+  --navy: #0D1B2A;
+  --navy2: #162436;
+  --navy3: #1E3450;
+  --gold: #D4A843;
+  --gold2: #E8C56A;
+  --gold-dim: rgba(212, 168, 67, 0.12);
+  --cream: #F5F0E8;
+  --cream2: #EDE8DE;
+  --red: #C94040;
+  --red-dim: rgba(201, 64, 64, 0.12);
+  --amber: #D48A1A;
+  --amber-dim: rgba(212, 138, 26, 0.12);
+  --green: #2E8B57;
+  --green-dim: rgba(46, 139, 87, 0.12);
+  --blue: #2A6DB5;
+  --blue-dim: rgba(42, 109, 181, 0.12);
+  --text: #1A1A1A;
+  --text2: #555555;
+  --text3: #888888;
+  --border-color: #D8D2C8;
+  --white: #FFFFFF;
+
+  /* Semantic tokens */
+  --background: var(--cream);
+  --foreground: var(--text);
+  --card: var(--white);
+  --card-foreground: var(--text);
+  --popover: var(--white);
+  --popover-foreground: var(--text);
+  --primary: var(--gold);
+  --primary-foreground: var(--navy);
+  --secondary: var(--cream2);
+  --secondary-foreground: var(--text2);
+  --muted: var(--cream2);
+  --muted-foreground: var(--text3);
+  --accent: var(--gold-dim);
+  --accent-foreground: var(--gold);
+  --destructive: var(--red);
+  --destructive-foreground: var(--white);
+  --border: var(--border-color);
+  --input: var(--border-color);
+  --ring: var(--gold);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: var(--navy);
+  --foreground: var(--cream);
+  --card: var(--navy2);
+  --card-foreground: var(--cream);
+  --popover: var(--navy2);
+  --popover-foreground: var(--cream);
+  --primary: var(--gold);
+  --primary-foreground: var(--navy);
+  --secondary: var(--navy3);
+  --secondary-foreground: var(--cream);
+  --muted: var(--navy3);
+  --muted-foreground: rgba(245, 240, 232, 0.5);
+  --accent: var(--gold-dim);
+  --accent-foreground: var(--gold2);
+  --destructive: var(--red);
+  --destructive-foreground: var(--white);
+  --border: rgba(245, 240, 232, 0.1);
+  --input: rgba(245, 240, 232, 0.1);
+  --ring: var(--gold);
+}
+
+@theme inline {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Custom colors */
+  --color-navy: var(--navy);
+  --color-navy2: var(--navy2);
+  --color-navy3: var(--navy3);
+  --color-gold: var(--gold);
+  --color-gold2: var(--gold2);
+  --color-gold-dim: var(--gold-dim);
+  --color-cream: var(--cream);
+  --color-cream2: var(--cream2);
+  --color-status-red: var(--red);
+  --color-red-dim: var(--red-dim);
+  --color-status-amber: var(--amber);
+  --color-amber-dim: var(--amber-dim);
+  --color-status-green: var(--green);
+  --color-green-dim: var(--green-dim);
+  --color-status-blue: var(--blue);
+  --color-blue-dim: var(--blue-dim);
+  --color-text: var(--text);
+  --color-text2: var(--text2);
+  --color-text3: var(--text3);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
